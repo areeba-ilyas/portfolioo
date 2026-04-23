@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaqalKar – Home Services Platform | نقل كار</title>
+<style>
+  :root {
+    --navy: #1A3A5C;
+    --blue: #1F6FBF;
+    --teal: #0D9488;
+    --accent: #F39C12;
+    --light: #E8F4FD;
+    --white: #FFFFFF;
+    --gray: #64748B;
+    --dark: #1A1A2E;
+    --success: #059669;
+    --red: #DC2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--dark); background: #F8FAFC; }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 65px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon {
+    width: 42px; height: 42px; background: var(--accent);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; color: white;
+  }
+  .logo-text { color: white; font-size: 22px; font-weight: 700; }
+  .logo-ar { color: var(--accent); font-size: 13px; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    color: #A8C8E8; text-decoration: none; padding: 8px 14px;
+    border-radius: 6px; font-size: 13px; transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.12); color: white; }
+  .nav-cta {
+    background: var(--accent); color: white; padding: 9px 20px;
+    border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: #E08B00; transform: translateY(-1px); }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0D2137 50%, #1C3B5C 100%);
+    min-height: 520px;
+    display: flex; align-items: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(15,148,136,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 620px; z-index: 1; }
+  .hero-badge {
+    background: rgba(243,156,18,0.18); color: var(--accent);
+    padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    display: inline-block; margin-bottom: 20px;
+    border: 1px solid rgba(243,156,18,0.4);
+  }
+  .hero h1 { color: white; font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: #A8C8E8; font-size: 17px; line-height: 1.6; margin-bottom: 32px; }
+  .hero-search {
+    display: flex; gap: 8px;
+    background: white; border-radius: 12px; padding: 6px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    max-width: 560px;
+  }
+  .hero-search select, .hero-search input {
+    border: none; outline: none; padding: 10px 14px;
+    font-size: 14px; border-radius: 8px; flex: 1;
+    background: white; color: var(--dark);
+  }
+  .hero-search button {
+    background: var(--accent); color: white; border: none;
+    padding: 12px 28px; border-radius: 8px; font-size: 14px;
+    font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .hero-search button:hover { background: #E08B00; }
+  .hero-stats { display: flex; gap: 32px; margin-top: 32px; }
+  .stat { color: white; }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 12px; color: #7BACC4; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--teal); color: white;
+    padding: 14px 40px;
+    display: flex; justify-content: center; gap: 50px;
+    font-size: 13px; font-weight: 600;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; }
+
+  /* SECTION */
+  .section { padding: 60px 40px; }
+  .section-header { text-align: center; margin-bottom: 40px; }
+  .section-label {
+    color: var(--teal); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .section-title { font-size: 32px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .section-sub { color: var(--gray); font-size: 16px; }
+
+  /* SERVICE CARDS */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .service-card {
+    background: white; border-radius: 14px; padding: 28px 20px;
+    text-align: center; cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: all 0.25s; border: 2px solid transparent;
+  }
+  .service-card:hover {
+    border-color: var(--teal); transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(13,148,136,0.15);
+  }
+  .service-icon { font-size: 48px; margin-bottom: 14px; }
+  .service-name { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .service-price { font-size: 13px; color: var(--gray); }
+  .service-price strong { color: var(--teal); font-size: 15px; }
+
+  /* HOW IT WORKS */
+  .hiw-grid { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; }
+  .hiw-step {
+    text-align: center; padding: 20px; flex: 1; min-width: 200px; max-width: 260px;
+    position: relative;
+  }
+  .hiw-step::after {
+    content: '→'; position: absolute; right: -10px; top: 35px;
+    font-size: 28px; color: var(--teal); font-weight: 700;
+  }
+  .hiw-step:last-child::after { display: none; }
+  .step-num {
+    width: 60px; height: 60px; background: var(--navy);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: var(--accent);
+    margin: 0 auto 16px;
+  }
+  .step-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+  /* PROVIDERS */
+  .providers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .provider-card {
+    background: white; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07); transition: all 0.25s;
+  }
+  .provider-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.12); }
+  .provider-header { background: var(--navy); padding: 20px; text-align: center; }
+  .provider-avatar {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--teal); display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin: 0 auto 10px;
+    border: 3px solid var(--accent);
+  }
+  .provider-name { color: white; font-weight: 700; font-size: 15px; }
+  .provider-skill { color: var(--accent); font-size: 12px; }
+  .provider-body { padding: 16px; }
+  .provider-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .stars { color: var(--accent); font-size: 14px; }
+  .provider-jobs { color: var(--gray); font-size: 12px; }
+  .provider-rate { color: var(--teal); font-size: 17px; font-weight: 800; }
+  .provider-rate span { color: var(--gray); font-size: 12px; font-weight: 400; }
+  .btn-book {
+    width: 100%; margin-top: 12px; padding: 10px;
+    background: var(--navy); color: white; border: none;
+    border-radius: 8px; font-weight: 600; cursor: pointer;
+    font-size: 13px; transition: all 0.2s;
+  }
+  .btn-book:hover { background: var(--blue); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: #94A3B8; padding: 48px 40px 24px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+  .footer-brand .logo-text { margin-bottom: 12px; font-size: 22px; font-weight: 800; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; color: #64748B; }
+  .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .footer-col a { display: block; color: #64748B; text-decoration: none; font-size: 13px; margin-bottom: 8px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid #1E293B; padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; }
+
+  /* ─── SERVICE DETAIL PAGE ─── */
+  .detail-hero {
+    background: var(--light); padding: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .detail-badge {
+    background: var(--teal); color: white;
+    padding: 4px 12px; border-radius: 12px; font-size: 11px; font-weight: 600;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .detail-title { font-size: 36px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .detail-price-box {
+    background: white; border-radius: 14px; padding: 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 4px solid var(--accent);
+  }
+  .detail-price { font-size: 36px; font-weight: 800; color: var(--navy); }
+  .detail-price span { font-size: 16px; color: var(--gray); font-weight: 400; }
+
+  /* CHECKOUT */
+  .checkout-steps { display: flex; justify-content: center; gap: 0; margin-bottom: 40px; }
+  .chk-step {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 24px; background: white;
+    border-bottom: 3px solid #E2E8F0; font-size: 13px; color: var(--gray);
+    font-weight: 600; flex: 1; justify-content: center;
+  }
+  .chk-step.active { border-bottom-color: var(--teal); color: var(--teal); }
+  .chk-step.done { border-bottom-color: var(--success); color: var(--success); }
+  .step-circle {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #E2E8F0; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--gray);
+  }
+  .chk-step.active .step-circle { background: var(--teal); color: white; }
+  .chk-step.done .step-circle { background: var(--success); color: white; }
+
+  .form-card { background: white; border-radius: 14px; padding: 32px; max-width: 700px; margin: 0 auto; box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+  .form-title { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 14px; border: 2px solid #E2E8F0;
+    border-radius: 8px; font-size: 14px; outline: none; transition: border 0.2s;
+    font-family: inherit;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .payment-methods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .pay-method {
+    border: 2px solid #E2E8F0; border-radius: 10px; padding: 12px 8px;
+    text-align: center; cursor: pointer; transition: all 0.2s; font-size: 12px; font-weight: 600;
+  }
+  .pay-method.selected { border-color: var(--teal); background: var(--light); color: var(--teal); }
+  .pay-method:hover { border-color: var(--teal); }
+  .pay-icon { font-size: 22px; margin-bottom: 4px; }
+  .btn-primary {
+    background: var(--teal); color: white; padding: 14px 32px;
+    border: none; border-radius: 10px; font-size: 15px;
+    font-weight: 700; cursor: pointer; width: 100%;
+    margin-top: 16px; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #0A7A70; transform: translateY(-1px); }
+
+  /* ABOUT */
+  .about-hero {
+    background: linear-gradient(135deg, var(--navy), #0D2137);
+    padding: 80px 40px; text-align: center; color: white;
+  }
+  .about-hero h1 { font-size: 44px; font-weight: 800; margin-bottom: 16px; }
+  .about-hero p { font-size: 18px; color: #A8C8E8; max-width: 620px; margin: 0 auto; }
+  .about-values { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+  .value-card {
+    background: white; border-radius: 14px; padding: 28px 20px; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .value-icon { font-size: 44px; margin-bottom: 14px; }
+  .value-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .value-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .contact-bar {
+    background: var(--teal); padding: 40px;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .contact-item { display: flex; align-items: center; gap: 12px; color: white; }
+  .contact-icon { font-size: 28px; }
+  .contact-label { font-size: 12px; opacity: 0.8; }
+  .contact-value { font-size: 16px; font-weight: 700; }
+
+  /* NOTIFICATIONS */
+  .notification {
+    position: fixed; top: 80px; right: 20px;
+    background: var(--success); color: white;
+    padding: 14px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    display: none; z-index: 9999;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 32px; }
+    .hero-search { flex-direction: column; }
+    .detail-hero, .footer-grid, .form-row { grid-template-columns: 1fr; }
+    .checkout-steps { font-size: 11px; }
+    .chk-step { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">✓ Booking Confirmed! We'll contact you shortly.</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">N</div>
+    <div>
+      <div class="logo-text">NaqalKar</div>
+      <div class="logo-ar">نقل كار</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('services')" id="nav-services">Services</a>
+    <a href="#" onclick="showPage('about')" id="nav-about">About Us</a>
+    <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#" onclick="showPage('checkout')">Book a Service</a>
+</nav>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HOME PAGE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🇸🇦 Saudi Arabia's #1 Home Services Platform</div>
+      <h1>Your Trusted<br><span>Home Services</span><br>Partner</h1>
+      <p>Connect with verified, background-checked professionals for all your home maintenance and repair needs. Fast, reliable, transparent pricing.</p>
+      <div class="hero-search">
+        <select>
+          <option>All Services</option>
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>AC Maintenance</option>
+          <option>Painting</option>
+          <option>Carpentry</option>
+          <option>Pest Control</option>
+          <option>Cleaning</option>
+        </select>
+        <input type="text" placeholder="Enter your city (Riyadh, Jeddah...)">
+        <button onclick="showPage('services')">Search</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5,000+</div><div class="stat-label">Verified Providers</div></div>
+        <div class="stat"><div class="stat-num">50,000+</div><div class="stat-label">Jobs Completed</div></div>
+        <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Average Rating</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">✅ Verified & Background-Checked Professionals</div>
+    <div class="trust-item">🔒 Secure Digital Payments (Mada, STC Pay, Visa)</div>
+    <div class="trust-item">⚡ Book in Under 2 Minutes</div>
+    <div class="trust-item">📍 GPS-Tracked Service Delivery</div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <div class="section" style="background: white;">
+    <div class="section-header">
+      <div class="section-label">Our Services</div>
+      <div class="section-title">What We Offer</div>
+      <div class="section-sub">From plumbing to painting — trusted professionals for every need</div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">🔧</div>
+        <div class="service-name">Plumbing</div>
+        <div class="service-price">Starting from <strong>99 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Electrical</div>
+        <div class="service-price">Starting from <strong>120 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">❄️</div>
+        <div class="service-name">AC Maintenance</div>
+        <div class="service-price">Starting from <strong>150 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Painting</div>
+        <div class="service-price">Starting from <strong>200 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">🪚</div>
+        <div class="service-name">Carpentry</div>
+        <div class="service-price">Starting from <strong>180 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">🦟</div>
+        <div class="service-name">Pest Control</div>
+        <div class="service-price">Starting from <strong>299 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">🧹</div>
+        <div class="service-name">Deep Cleaning</div>
+        <div class="service-price">Starting from <strong>350 SAR</strong></div>
+      </div>
+      <div class="service-card" onclick="showPage('detail')">
+        <div class="service-icon">🔨</div>
+        <div class="service-name">Handyman</div>
+        <div class="service-price">Starting from <strong>80 SAR</strong></div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:32px;">
+      <a href="#" onclick="showPage('services')" style="background:var(--navy);color:white;padding:14px 36px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px;">
+        View All Services →
+      </a>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section" style="background: #F8FAFC;">
+    <div class="section-header">
+      <div class="section-label">Process</div>
+      <div class="section-title">How NaqalKar Works</div>
+    </div>
+    <div class="hiw-grid">
+      <div class="hiw-step"><div class="step-num">1</div><div class="step-title">Choose a Service</div><div class="step-desc">Browse 8+ categories and select what you need. Compare prices upfront.</div></div>
+      <div class="hiw-step"><div class="step-num">2</div><div class="step-title">Pick a Provider</div><div class="step-desc">Browse verified professionals with ratings, reviews & certifications.</div></div>
+      <div class="hiw-step"><div class="step-num">3</div><div class="step-title">Book & Pay Securely</div><div class="step-desc">Choose your date & time. Pay safely via Mada, STC Pay, or Visa.</div></div>
+      <div class="hiw-step"><div class="step-num">4</div><div class="step-title">Service & Review</div><div class="step-desc">Provider arrives on time. Rate your experience to help the community.</div></div>
+    </div>
+  </div>
+
+  <!-- TOP PROVIDERS -->
+  <div class="section" style="background: white;">
+    <div class="section-header">
+      <div class="section-label">Top Rated</div>
+      <div class="section-title">Featured Professionals</div>
+    </div>
+    <div class="providers-grid">
+      <div class="provider-card">
+        <div class="provider-header">
+          <div class="provider-avatar">👷</div>
+          <div class="provider-name">Ahmed Al-Rashidi</div>
+          <div class="provider-skill">⚡ Electrical Specialist</div>
+        </div>
+        <div class="provider-body">
+          <div class="provider-rating"><span class="stars">★★★★★</span><span style="font-weight:700;font-size:13px;">4.9</span></div>
+          <div class="provider-jobs">320 jobs completed • Riyadh</div>
+          <div class="provider-rate">140 SAR <span>/ hour</span></div>
+          <button class="btn-book" onclick="showPage('checkout')">Book Now</button>
+        </div>
+      </div>
+      <div class="provider-card">
+        <div class="provider-header" style="background:#0D2137;">
+          <div class="provider-avatar" style="background:var(--blue);">🔧</div>
+          <div class="provider-name">Mohamed Al-Zahrani</div>
+          <div class="provider-skill">🔧 Plumbing Expert</div>
+        </div>
+        <div class="provider-body">
+          <div class="provider-rating"><span class="stars">★★★★★</span><span style="font-weight:700;font-size:13px;">4.8</span></div>
+          <div class="provider-jobs">450 jobs completed • Jeddah</div>
+          <div class="provider-rate">110 SAR <span>/ hour</span></div>
+          <button class="btn-book" onclick="showPage('checkout')">Book Now</button>
+        </div>
+      </div>
+      <div class="provider-card">
+        <div class="provider-header" style="background:#065A82;">
+          <div class="provider-avatar" style="background:var(--accent);">❄️</div>
+          <div class="provider-name">Khalid Al-Otaibi</div>
+          <div class="provider-skill">❄️ AC Technician</div>
+        </div>
+        <div class="provider-body">
+          <div class="provider-rating"><span class="stars">★★★★½</span><span style="font-weight:700;font-size:13px;">4.7</span></div>
+          <div class="provider-jobs">280 jobs completed • Dammam</div>
+          <div class="provider-rate">160 SAR <span>/ hour</span></div>
+          <button class="btn-book" onclick="showPage('checkout')">Book Now</button>
+        </div>
+      </div>
+      <div class="provider-card">
+        <div class="provider-header" style="background:#1a2744;">
+          <div class="provider-avatar" style="background:var(--teal);">🎨</div>
+          <div class="provider-name">Ali Hassan</div>
+          <div class="provider-skill">🎨 Painting Professional</div>
+        </div>
+        <div class="provider-body">
+          <div class="provider-rating"><span class="stars">★★★★★</span><span style="font-weight:700;font-size:13px;">4.9</span></div>
+          <div class="provider-jobs">190 jobs completed • Riyadh</div>
+          <div class="provider-rate">220 SAR <span>/ project</span></div>
+          <button class="btn-book" onclick="showPage('checkout')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP CTA -->
+  <div style="background:var(--navy);padding:60px 40px;text-align:center;color:white;">
+    <div style="font-size:36px;font-weight:800;margin-bottom:12px;">Get NaqalKar on Your Phone</div>
+    <div style="color:#A8C8E8;font-size:16px;margin-bottom:28px;">Download our app for faster booking, real-time tracking & exclusive mobile offers</div>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <div style="background:#0A0A0A;color:white;padding:12px 28px;border-radius:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;">
+        <span style="font-size:24px;"></span> Download on App Store
+      </div>
+      <div style="background:#0A0A0A;color:white;padding:12px 28px;border-radius:10px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;">
+        <span style="font-size:24px;">▶</span> Get it on Google Play
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text" style="color:white;">NaqalKar | نقل كار</div>
+        <p>Saudi Arabia's trusted marketplace for home maintenance and repair services. Connecting quality professionals with homeowners since 2025.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Plumbing</a>
+        <a href="#">Electrical</a>
+        <a href="#">AC Maintenance</a>
+        <a href="#">Painting</a>
+        <a href="#">All Services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" onclick="showPage('about')">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">PDPL Compliance</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NaqalKar. All rights reserved. | Registered in Saudi Arabia</span>
+      <span>🇸🇦 Made with ❤️ in Riyadh</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SERVICES PAGE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div style="background:var(--navy);padding:50px 40px;text-align:center;color:white;">
+    <div style="font-size:13px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">Browse All Services</div>
+    <h1 style="font-size:40px;font-weight:800;margin-bottom:12px;">Home Services Catalog</h1>
+    <p style="color:#A8C8E8;font-size:16px;">8 service categories • 5,000+ verified professionals • Fixed transparent pricing</p>
+  </div>
+
+  <div class="section" style="background:white;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;">
+      
+      <!-- Each service as a detailed card -->
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:var(--navy);padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">🔧</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Plumbing</div>
+            <div style="color:var(--accent);font-size:12px;">From 99 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Leak repairs, pipe installation, water heater maintenance, drain unblocking & bathroom fitting.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">120+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.8 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Plumber →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#1C3B5C;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">⚡</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Electrical Works</div>
+            <div style="color:var(--accent);font-size:12px;">From 120 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Wiring, socket installation, circuit breaker repair, lighting setup, fan installation & safety inspections.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">95+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.9 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Electrician →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#065A82;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">❄️</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">AC Maintenance</div>
+            <div style="color:var(--accent);font-size:12px;">From 150 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">AC servicing, filter cleaning, gas refilling, installation, repair & annual maintenance contracts.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">200+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.7 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book AC Technician →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#1A3A5C;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">🎨</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Painting</div>
+            <div style="color:var(--accent);font-size:12px;">From 200 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Interior & exterior painting, wall texture, waterproofing, villa & apartment painting packages.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">80+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.8 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Painter →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#2C3E50;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">🪚</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Carpentry</div>
+            <div style="color:var(--accent);font-size:12px;">From 180 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Custom furniture, door & window repair, cabinet installation, flooring & wood finishing.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">65+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.6 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Carpenter →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#1B5E20;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">🦟</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Pest Control</div>
+            <div style="color:var(--accent);font-size:12px;">From 299 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Cockroaches, ants, termites, bed bugs, rodents & lizard control with certified chemical treatment.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">75+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.7 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Pest Control →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#0D5C82;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">🧹</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Deep Cleaning</div>
+            <div style="color:var(--accent);font-size:12px;">From 350 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Full apartment & villa deep clean, move-in/out cleaning, sofa & mattress steam cleaning.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">300+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.9 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Cleaner →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--light);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''" onclick="showPage('detail')">
+        <div style="background:#4A235A;padding:24px;display:flex;align-items:center;gap:16px;">
+          <div style="font-size:44px;">🔨</div>
+          <div>
+            <div style="color:white;font-size:18px;font-weight:700;">Handyman</div>
+            <div style="color:var(--accent);font-size:12px;">From 80 SAR</div>
+          </div>
+        </div>
+        <div style="padding:18px;">
+          <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">TV mounting, shelf installation, furniture assembly, minor repairs & general maintenance tasks.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--teal);font-weight:600;border:1px solid var(--teal);">180+ Providers</span>
+            <span style="background:white;padding:4px 10px;border-radius:12px;font-size:11px;color:var(--navy);font-weight:600;border:1px solid #CCDDEE;">⭐ 4.8 Avg</span>
+          </div>
+          <button style="width:100%;padding:10px;background:var(--teal);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px;" onclick="showPage('detail')">Book Handyman →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SERVICE DETAIL PAGE (AC Maintenance) -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-detail">
+  <div style="background:#F8FAFC;padding:12px 40px;font-size:13px;color:var(--gray);">
+    <a href="#" onclick="showPage('home')" style="color:var(--blue);text-decoration:none;">Home</a> &gt; 
+    <a href="#" onclick="showPage('services')" style="color:var(--blue);text-decoration:none;">Services</a> &gt; AC Maintenance
+  </div>
+
+  <div class="detail-hero">
+    <div>
+      <div class="detail-badge">❄️ Most Popular Service</div>
+      <div class="detail-title">AC Maintenance &amp; Repair</div>
+      <p style="color:var(--gray);font-size:15px;line-height:1.7;margin-bottom:20px;">
+        Professional air conditioning service by certified HVAC technicians. Includes filter cleaning, refrigerant check, thermostat calibration, coil cleaning, and full system diagnostic report.
+      </p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div style="background:white;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;">Rating</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent);">4.7 ★</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;">Providers</div>
+          <div style="font-size:18px;font-weight:800;color:var(--navy);">200+</div>
+        </div>
+        <div style="background:white;border-radius:10px;padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;">Avg. Duration</div>
+          <div style="font-size:18px;font-weight:800;color:var(--navy);">2 hrs</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;font-size:13px;color:var(--gray);">
+        <span>✅ Parts included up to 50 SAR</span> &nbsp;
+        <span>✅ 30-day service guarantee</span>
+      </div>
+    </div>
+    <div class="detail-price-box">
+      <div style="font-size:12px;color:var(--gray);margin-bottom:4px;">Starting from</div>
+      <div class="detail-price">150 SAR <span>/ unit</span></div>
+      <div style="color:var(--gray);font-size:12px;margin-bottom:20px;">Price varies by AC type and issue</div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Number of AC Units</label>
+        <select style="width:100%;padding:10px;border:2px solid #E2E8F0;border-radius:8px;font-size:14px;">
+          <option>1 Unit – 150 SAR</option>
+          <option>2 Units – 280 SAR</option>
+          <option>3 Units – 400 SAR</option>
+          <option>4+ Units – Contact for Quote</option>
+        </select>
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Preferred Date</label>
+        <input type="date" style="width:100%;padding:10px;border:2px solid #E2E8F0;border-radius:8px;font-size:14px;">
+      </div>
+      <button class="btn-primary" onclick="showPage('checkout')">Book AC Service Now</button>
+      <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--gray);">
+        🔒 Secure payment • Free cancellation up to 2hrs before
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="section" style="background:white;">
+    <div class="section-header"><div class="section-title">Customer Reviews</div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;">
+      <div style="background:var(--light);border-radius:12px;padding:20px;">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">F</div>
+          <div><div style="font-weight:700;font-size:14px;">Fatima Al-Sayed</div><div style="color:var(--accent);font-size:13px;">★★★★★</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--dark);line-height:1.6;">"Khalid arrived exactly on time, very professional. My AC is working perfectly now after months of problems. Highly recommend NaqalKar!"</p>
+      </div>
+      <div style="background:var(--light);border-radius:12px;padding:20px;">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">S</div>
+          <div><div style="font-weight:700;font-size:14px;">Sultan Al-Qahtani</div><div style="color:var(--accent);font-size:13px;">★★★★½</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--dark);line-height:1.6;">"Good service, the technician was knowledgeable and explained everything clearly. Pricing was transparent with no hidden costs. Will book again."</p>
+      </div>
+      <div style="background:var(--light);border-radius:12px;padding:20px;">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">N</div>
+          <div><div style="font-weight:700;font-size:14px;">Nora Al-Harbi</div><div style="color:var(--accent);font-size:13px;">★★★★★</div></div>
+        </div>
+        <p style="font-size:13px;color:var(--dark);line-height:1.6;">"Amazing experience! As a woman living alone, I was worried about hiring someone. NaqalKar's verification system made me feel completely safe."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CHECKOUT PAGE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-checkout">
+  <div style="background:var(--navy);padding:30px 40px;text-align:center;color:white;">
+    <h2 style="font-size:28px;font-weight:800;">Complete Your Booking</h2>
+    <p style="color:#A8C8E8;margin-top:6px;">AC Maintenance Service — 150 SAR</p>
+  </div>
+
+  <div style="display:flex;background:white;">
+    <div class="chk-step done" id="step1-tab"><div class="step-circle">✓</div>Service</div>
+    <div class="chk-step active" id="step2-tab"><div class="step-circle">2</div>Schedule</div>
+    <div class="chk-step" id="step3-tab"><div class="step-circle">3</div>Address</div>
+    <div class="chk-step" id="step4-tab"><div class="step-circle">4</div>Payment</div>
+  </div>
+
+  <div class="section" style="background:#F8FAFC;padding:40px;">
+    <!-- Step 2 Content visible by default -->
+    <div style="display:grid;grid-template-columns:1fr 380px;gap:32px;max-width:1100px;margin:0 auto;" id="checkout-content">
+      <div>
+        <div class="form-card" id="step-2-form">
+          <div class="form-title">📅 Schedule Your Service</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date *</label>
+              <input type="date">
+            </div>
+            <div class="form-group">
+              <label>Preferred Time *</label>
+              <select>
+                <option>Morning (8AM – 12PM)</option>
+                <option>Afternoon (12PM – 4PM)</option>
+                <option>Evening (4PM – 8PM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service Address *</label>
+            <input type="text" placeholder="Building number, Street name">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <select>
+                <option>Riyadh</option>
+                <option>Jeddah</option>
+                <option>Dammam</option>
+                <option>Khobar</option>
+                <option>Makkah</option>
+                <option>Madinah</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>District</label>
+              <input type="text" placeholder="Al-Malaz, Al-Nakheel...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Special Instructions (Optional)</label>
+            <textarea rows="3" placeholder="E.g., Please call 30 minutes before arrival. AC is on the 2nd floor."></textarea>
+          </div>
+
+          <div class="form-title" style="margin-top:24px;">👤 Your Contact Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="+966 5X XXX XXXX">
+            </div>
+          </div>
+
+          <div class="form-title" style="margin-top:24px;">💳 Payment Method</div>
+          <div class="payment-methods">
+            <div class="pay-method selected" onclick="selectPayment(this)"><div class="pay-icon">💳</div>Mada</div>
+            <div class="pay-method" onclick="selectPayment(this)"><div class="pay-icon">📱</div>STC Pay</div>
+            <div class="pay-method" onclick="selectPayment(this)"><div class="pay-icon">🍎</div>Apple Pay</div>
+            <div class="pay-method" onclick="selectPayment(this)"><div class="pay-icon">💳</div>Visa</div>
+            <div class="pay-method" onclick="selectPayment(this)"><div class="pay-icon">💳</div>Mastercard</div>
+          </div>
+
+          <button class="btn-primary" onclick="confirmBooking()">✅ Confirm Booking — Pay 150 SAR</button>
+          <div style="text-align:center;font-size:12px;color:var(--gray);margin-top:10px;">
+            🔒 Secured by HyperPay • PCI-DSS Compliant • PDPL Compliant
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div>
+        <div style="background:white;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.07);position:sticky;top:80px;">
+          <div style="font-size:16px;font-weight:800;color:var(--navy);margin-bottom:20px;">Order Summary</div>
+          <div style="background:var(--light);border-radius:10px;padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:14px;">
+            <div style="font-size:36px;">❄️</div>
+            <div>
+              <div style="font-weight:700;color:var(--navy);">AC Maintenance</div>
+              <div style="color:var(--gray);font-size:12px;">1 unit • Full service + diagnostic</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--gray);">Service Price</span><span>150 SAR</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--gray);">Platform Fee</span><span>0 SAR</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid #F0F0F0;">
+            <span style="color:var(--gray);">VAT (15%)</span><span>22.5 SAR</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:18px;font-weight:800;">
+            <span>Total</span><span style="color:var(--teal);">172.5 SAR</span>
+          </div>
+          <div style="background:var(--light);border-radius:8px;padding:12px;font-size:12px;color:var(--teal);">
+            ✅ Free cancellation up to 2 hours before<br>
+            ✅ 30-day service guarantee<br>
+            ✅ Verified & background-checked provider
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- ABOUT US PAGE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div style="font-size:13px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">About NaqalKar</div>
+    <h1>Making Quality Home Services<br>Accessible to Every Saudi Home</h1>
+    <p>We are a Saudi-born tech company on a mission to bring trust, transparency, and convenience to home services across the Kingdom.</p>
+  </div>
+
+  <!-- Mission & Vision -->
+  <div class="section" style="background:white;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:0 auto;">
+      <div style="background:var(--navy);border-radius:14px;padding:32px;color:white;">
+        <div style="font-size:32px;margin-bottom:14px;">🎯</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:12px;color:var(--accent);">Our Mission</div>
+        <p style="color:#A8C8E8;line-height:1.7;font-size:14px;">To connect every Saudi homeowner with trusted, verified professionals — making quality home maintenance accessible, affordable, and stress-free.</p>
+      </div>
+      <div style="background:var(--teal);border-radius:14px;padding:32px;color:white;">
+        <div style="font-size:32px;margin-bottom:14px;">🔭</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:12px;">Our Vision</div>
+        <p style="color:#D0F5F1;line-height:1.7;font-size:14px;">To become the most trusted home services platform in the GCC by 2028, empowering 50,000+ skilled professionals while delivering exceptional experiences to 1 million homes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <div class="section" style="background:#F8FAFC;">
+    <div class="section-header">
+      <div class="section-label">What We Stand For</div>
+      <div class="section-title">Our Core Values</div>
+    </div>
+    <div class="about-values">
+      <div class="value-card"><div class="value-icon">🔒</div><div class="value-title">Trust & Safety</div><div class="value-desc">Every provider is background-checked, ID-verified, and skill-tested before joining our platform.</div></div>
+      <div class="value-card"><div class="value-icon">⚡</div><div class="value-title">Speed & Reliability</div><div class="value-desc">Average provider response time under 3 minutes. We respect your time.</div></div>
+      <div class="value-card"><div class="value-icon">💎</div><div class="value-title">Quality First</div><div class="value-desc">30-day service guarantee on every booking. Not satisfied? We'll make it right.</div></div>
+      <div class="value-card"><div class="value-icon">🤝</div><div class="value-title">Fair to All</div><div class="value-desc">Fair commission rates for providers, transparent pricing for customers. No surprises.</div></div>
+      <div class="value-card"><div class="value-icon">🇸🇦</div><div class="value-title">Saudi-First</div><div class="value-desc">Committed to Vision 2030: employing Saudi nationals and upskilling local talent.</div></div>
+      <div class="value-card"><div class="value-icon">🔐</div><div class="value-title">Data Privacy</div><div class="value-desc">Full PDPL compliance. Your data belongs to you — we never sell it.</div></div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="section" style="background:white;">
+    <div class="section-header">
+      <div class="section-label">The Team</div>
+      <div class="section-title">Meet Our Founders</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;max-width:900px;margin:0 auto;">
+      <div style="text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:var(--navy);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--accent);">👨‍💼</div>
+        <div style="font-weight:700;color:var(--navy);">Group Member 1</div>
+        <div style="font-size:13px;color:var(--teal);">CEO & Product</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:var(--teal);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--accent);">👨‍💻</div>
+        <div style="font-weight:700;color:var(--navy);">Group Member 2</div>
+        <div style="font-size:13px;color:var(--teal);">CTO & Infrastructure</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:var(--blue);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--accent);">👩‍📊</div>
+        <div style="font-weight:700;color:var(--navy);">Group Member 3</div>
+        <div style="font-size:13px;color:var(--teal);">COO & Strategy</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:90px;height:90px;border-radius:50%;background:var(--accent);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid var(--navy);">👩‍🎨</div>
+        <div style="font-weight:700;color:var(--navy);">Group Member 4</div>
+        <div style="font-size:13px;color:var(--teal);">CMO & Design</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-bar">
+    <div class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+966 11 XXX XXXX</div></div></div>
+    <div class="contact-item"><div class="contact-icon">📧</div><div><div class="contact-label">Email</div><div class="contact-value">hello@naqalkar.sa</div></div></div>
+    <div class="contact-item"><div class="contact-icon">💬</div><div><div class="contact-label">WhatsApp</div><div class="contact-value">+966 5X XXX XXXX</div></div></div>
+    <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-label">HQ</div><div class="contact-value">Riyadh, Saudi Arabia</div></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CONTACT PAGE (mapped to nav) -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div style="background:var(--navy);padding:60px 40px;text-align:center;color:white;">
+    <h1 style="font-size:40px;font-weight:800;margin-bottom:12px;">Contact Us</h1>
+    <p style="color:#A8C8E8;font-size:16px;">We're here to help — reach out anytime</p>
+  </div>
+  <div class="section" style="background:white;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:900px;margin:0 auto;">
+      <div>
+        <h3 style="color:var(--navy);font-size:22px;font-weight:800;margin-bottom:20px;">Send Us a Message</h3>
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Subject</label><select><option>General Inquiry</option><option>Provider Registration</option><option>Complaint</option><option>Partnership</option></select></div>
+        <div class="form-group"><label>Message</label><textarea rows="5" placeholder="How can we help you?"></textarea></div>
+        <button class="btn-primary" onclick="showNotification('Message sent! We\'ll respond within 24 hours.')">Send Message</button>
+      </div>
+      <div>
+        <h3 style="color:var(--navy);font-size:22px;font-weight:800;margin-bottom:20px;">Get In Touch</h3>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="background:var(--light);border-radius:12px;padding:18px;display:flex;gap:14px;">
+            <span style="font-size:28px;">📞</span>
+            <div><div style="font-weight:700;color:var(--navy);">Phone Support</div><div style="color:var(--gray);font-size:13px;">+966 11 XXX XXXX</div><div style="font-size:12px;color:var(--teal);">Sun–Thu, 8AM–10PM</div></div>
+          </div>
+          <div style="background:var(--light);border-radius:12px;padding:18px;display:flex;gap:14px;">
+            <span style="font-size:28px;">📧</span>
+            <div><div style="font-weight:700;color:var(--navy);">Email</div><div style="color:var(--gray);font-size:13px;">hello@naqalkar.sa</div><div style="font-size:12px;color:var(--teal);">Response within 24hrs</div></div>
+          </div>
+          <div style="background:var(--light);border-radius:12px;padding:18px;display:flex;gap:14px;">
+            <span style="font-size:28px;">💬</span>
+            <div><div style="font-weight:700;color:var(--navy);">WhatsApp</div><div style="color:var(--gray);font-size:13px;">+966 5X XXX XXXX</div><div style="font-size:12px;color:var(--teal);">Fast response • Arabic & English</div></div>
+          </div>
+          <div style="background:var(--light);border-radius:12px;padding:18px;display:flex;gap:14px;">
+            <span style="font-size:28px;">📍</span>
+            <div><div style="font-weight:700;color:var(--navy);">Head Office</div><div style="color:var(--gray);font-size:13px;">Riyadh, Saudi Arabia</div><div style="font-size:12px;color:var(--teal);">CR No. XXXXXXXXXX</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectPayment(el) {
+  document.querySelectorAll('.pay-method').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function confirmBooking() {
+  showNotification('✅ Booking Confirmed! Ahmed Al-Rashidi will contact you shortly.');
+  setTimeout(() => showPage('home'), 3500);
+}
+
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = msg || n.textContent;
+  n.style.display = 'block';
+  setTimeout(() => { n.style.display = 'none'; }, 3500);
+}
+</script>
+</body>
+</html>
